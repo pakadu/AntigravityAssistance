@@ -1,11 +1,8 @@
 # AntigravityCaller
 
-Ultra-lightweight native Windows 11 system-tray voice trigger daemon written in Rust. Say **"Hey Antigravity"** anywhere on your PC to play a chime, launch or focus Antigravity reliably, focus the active chat prompt (`Ctrl+L`), and start voice dictation (`Ctrl+M`).
-![Resource usage](<Screenshot 2026-12-16 194755.png>)
-- **100% offline & private:** Uses `cpal` (WASAPI) + [`rustpotter`](https://github.com/GiviMAD/rustpotter) locally on your CPU. No cloud APIs, no accounts, no network requests, no telemetry.
-- **Tiny footprint:** Single native GUI executable (~2.7 MB), minimal RAM & idle CPU.
-- **Full source included:** Every line of code is in [`src/`](src/) so anyone can audit or compile it themselves.
+Hey guys! I built this little tool for myself with the help of AI since I don't know much Rust. I just wanted something ultra-lightweight running silently in the background that opens Antigravity with my voice, jumps straight to the chat prompt (`Ctrl+L`), and toggles the mic (`Ctrl+M`) so I can start speaking right away without touching the keyboard.
 
+Say **"Hey Antigravity"** anywhere on your PC to play a subtle chime, launch or bring Antigravity to the foreground cleanly, focus the chat (`Ctrl+L`), and start voice dictation (`Ctrl+M`).
 ---
 
 ## Quick Install (Windows 11)
