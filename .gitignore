@@ -1,0 +1,8 @@
+/target/
+/dist/
+*.rpw
+*.log
+*.zip
+*.tmp
+.DS_Store
+Thumbs.db

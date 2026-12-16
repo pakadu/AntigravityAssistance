@@ -1,0 +1,49 @@
+[package]
+name = "AntigravityCaller"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight native Windows 11 offline voice trigger tray daemon for Antigravity"
+license = "MIT"
+
+[[bin]]
+name = "AntigravityCaller"
+path = "src/main.rs"
+
+[dependencies]
+cpal = "0.18.2"
+# Pin half 2.3.1 so candle-core 0.2.2 (via rustpotter 3.0.2) resolves rand_distr 0.4
+half = "=2.3.1"
+hound = "3.4.5"
+rustpotter = "3.0.2"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
